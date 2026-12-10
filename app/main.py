@@ -9,8 +9,7 @@ from .database import engine as default_engine, build_engine
 from .models import Base, Account, Movement
 from .schemas import AccountCreate, AccountRead, AccountUpdate, MovementCreate, MovementRead
 
-VERSION =  "1.0.0"
-
+VERSION = os.getenv("VERSION","1.0.0")
 
 def create_app(db_engine=None) -> FastAPI:
     db_engine = db_engine or default_engine
