@@ -36,6 +36,8 @@ jobs:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           CONTAINER_APP_NAME: ${{ vars.AZURE_CONTAINER_APP_NAME }}
           IMAGE_TAG: latest
+          DATABASE_URL: sqlite:////data/banco.db
+          VERSION: Azure-1.0.0
         run: |
           IMAGE="${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}:${IMAGE_TAG}"
 
@@ -46,4 +48,5 @@ jobs:
             --resource-group "$RESOURCE_GROUP" \
             --image "$IMAGE" \
             --set-env-vars \
-            "DATABASE_URL=$DATABASE_URL" 
+            "DATABASE_URL=$DATABASE_URL" \
+            "VERSION=$VERSION
