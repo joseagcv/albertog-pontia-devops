@@ -49,4 +49,4 @@ jobs:
             --image "$IMAGE" \
             --set-env-vars \
             "DATABASE_URL=$DATABASE_URL" \
-            "VERSION=$VERSION
+            "VERSION=$VERSION"
