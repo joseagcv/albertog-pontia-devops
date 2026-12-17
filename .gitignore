@@ -1,10 +1,6 @@
 venv
-**/venv
 __pycache__
-**/__pycache__
+test-results
 *.db
-**/*.db
 terraform/credentials.sh
-
-**/test-results
-**/.coverages
+.coverages
