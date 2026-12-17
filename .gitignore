@@ -5,3 +5,6 @@ __pycache__
 *.db
 **/*.db
 terraform/credentials.sh
+
+**/test-results
+**/.coverages
