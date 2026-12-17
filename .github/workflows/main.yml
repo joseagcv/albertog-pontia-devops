@@ -7,7 +7,6 @@ on:
 
 concurrency:
   cancel-in-progress: true
-  
   group: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
@@ -54,6 +53,10 @@ jobs:
         username: ${{ vars.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+    - name: Read version
+      id: version
+      run: echo "number=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+
     - name: Build and push
       uses: docker/build-push-action@v7
       with:
@@ -63,6 +66,7 @@ jobs:
         tags: |
           ${{vars.DOCKERHUB_USERNAME}}/${{vars.DOCKERHUB_REPO}}:latest
           ${{vars.DOCKERHUB_USERNAME}}/${{vars.DOCKERHUB_REPO}}:${{github.sha}}
+          ${{vars.DOCKERHUB_USERNAME}}/${{vars.DOCKERHUB_REPO}}:${{steps.version.outputs.number}}
 
 
 
